@@ -1,0 +1,21 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.2.2, pluggy-1.6.0
+rootdir: C:\Users\AV115297\Documents\MeetingScheduler Agent\ai_scheduler
+plugins: anyio-3.7.1
+collected 21 items
+
+tests\test_scheduler.py ............F........                            [100%]
+
+================================== FAILURES ===================================
+______ TestWeekendExclusion.test_window_spanning_weekend_skips_to_monday ______
+tests\test_scheduler.py:190: in test_window_spanning_weekend_skips_to_monday
+    assert dt.date() == monday.date(), f"Non-Monday slot: {slot['start']}"
+E   AssertionError: Non-Monday slot: 2026-04-10T17:00
+E   assert datetime.date(2026, 4, 10) == datetime.date(2026, 4, 13)
+E    +  where datetime.date(2026, 4, 10) = <built-in method date of datetime.datetime object at 0x00000267B63BC720>()
+E    +    where <built-in method date of datetime.datetime object at 0x00000267B63BC720> = datetime.datetime(2026, 4, 10, 17, 0).date
+E    +  and   datetime.date(2026, 4, 13) = <built-in method date of datetime.datetime object at 0x00000267B6373D20>()
+E    +    where <built-in method date of datetime.datetime object at 0x00000267B6373D20> = datetime.datetime(2026, 4, 13, 0, 0).date
+=========================== short test summary info ===========================
+FAILED tests/test_scheduler.py::TestWeekendExclusion::test_window_spanning_weekend_skips_to_monday
+======================== 1 failed, 20 passed in 0.09s =========================
