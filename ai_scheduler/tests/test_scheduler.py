@@ -45,15 +45,15 @@ def _monday_window(hour_start: int = 9, hour_end: int = 11, weeks_ahead: int = 1
 class TestFindFreeSlotsHappyPath:
 
     def test_basic_single_blocked_slot(self) -> None:
-        """First 30-min slot at 09:00 is free; alice is busy 09:30–10:00."""
+        """First 30-min slot at 09:00 is free; abhishek is busy 09:30–10:00."""
         start_str, end_str = _monday_window(9, 11)
         start_dt = datetime.fromisoformat(start_str)
         calendars = {
-            "alice": [
+            "abhishek": [
                 {"start": _iso(start_dt + timedelta(minutes=30)),
                  "end": _iso(start_dt + timedelta(minutes=60))},
             ],
-            "bob": [],
+            "ganesh": [],
         }
         slots = find_free_slots(calendars, start_str, end_str, 30)
         best = pick_best_slot(slots)
@@ -67,11 +67,11 @@ class TestFindFreeSlotsHappyPath:
         assert len(slots) == 4
 
     def test_60_minute_meeting(self) -> None:
-        """Alice busy 09:30–10:30; first free 60-min slot must start at 10:30."""
+        """Abhishek busy 09:30–10:30; first free 60-min slot must start at 10:30."""
         start_str, end_str = _monday_window(9, 12)
         start_dt = datetime.fromisoformat(start_str)
         calendars = {
-            "alice": [
+            "abhishek": [
                 {"start": _iso(start_dt + timedelta(minutes=30)),
                  "end": _iso(start_dt + timedelta(minutes=90))},
             ],
@@ -98,22 +98,22 @@ class TestFindFreeSlotsNoSlot:
         """Entire window is blocked for both users → no candidates."""
         start_str, end_str = _monday_window(9, 11)
         calendars = {
-            "alice": [{"start": start_str, "end": end_str}],
-            "bob":   [{"start": start_str, "end": end_str}],
+            "abhishek": [{"start": start_str, "end": end_str}],
+            "ganesh":   [{"start": start_str, "end": end_str}],
         }
         slots = find_free_slots(calendars, start_str, end_str, 30)
         assert slots == []
 
     def test_multi_user_staggered_conflict(self) -> None:
-        """Alice, Bob, Carol together cover the full window with no overlap-free gap."""
+        """Abhishek, Ganesh, Chinmay together cover the full window with no overlap-free gap."""
         start_str, end_str = _monday_window(9, 12)
         start_dt = datetime.fromisoformat(start_str)
         calendars = {
-            "alice": [{"start": _iso(start_dt),
+            "abhishek": [{"start": _iso(start_dt),
                        "end":   _iso(start_dt + timedelta(hours=1))}],
-            "bob":   [{"start": _iso(start_dt + timedelta(hours=1)),
+            "ganesh":   [{"start": _iso(start_dt + timedelta(hours=1)),
                        "end":   _iso(start_dt + timedelta(hours=2))}],
-            "carol": [{"start": _iso(start_dt + timedelta(hours=2)),
+            "chinmay": [{"start": _iso(start_dt + timedelta(hours=2)),
                        "end":   _iso(start_dt + timedelta(hours=3))}],
         }
         slots = find_free_slots(calendars, start_str, end_str, 30)

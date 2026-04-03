@@ -55,10 +55,16 @@ def _validate_tool_schema(calendar: Any) -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global _calendar, _executor
+    import asyncio
     _calendar = _make_calendar()
     _executor = build_agent_executor(_calendar, verbose=True)
     _validate_tool_schema(_calendar)
-    yield
+    try:
+        yield
+    except asyncio.CancelledError:
+        pass
+    except KeyboardInterrupt:
+        pass
 
 
 app = FastAPI(title="AI Meeting Scheduler", version="0.1.0", lifespan=lifespan)

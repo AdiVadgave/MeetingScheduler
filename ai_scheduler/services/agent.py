@@ -29,7 +29,7 @@ Rules:
 Tool usage guidance:
 - If the user doesn't specify a time window, use the provided default window.
 - Pass ISO-8601 datetimes (e.g., 2026-04-03T15:00).
-- Participants should be lowercase usernames like alice, bob, carol.
+- Participants should be lowercase usernames like abhishek, ganesh, chinmay.
 - Meeting title should be short and descriptive.
 
 Critical — find_best_slot argument names (pass as flat args, NOT nested):

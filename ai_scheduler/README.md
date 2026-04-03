@@ -42,7 +42,7 @@ Then open: `http://127.0.0.1:8000/docs`
 
 ```json
 {
-  "text": "Schedule a 45 minute meeting with Alice and Bob tomorrow afternoon"
+  "text": "Schedule a 45 minute meeting with Abhishek and Ganesh tomorrow afternoon"
 }
 ```
 
@@ -51,7 +51,7 @@ Then open: `http://127.0.0.1:8000/docs`
 - Working hours enforced: 09:00–18:00 (local time).
 - Time increments: 30 minutes.
 - Default meeting duration: 30 minutes.
-- The mock calendar is preloaded with some busy slots for `alice`, `bob`, `carol`.
+- The mock calendar is preloaded with some busy slots for `abhishek`, `ganesh`, `chinmay`.
 
 ## Tests (optional)
 

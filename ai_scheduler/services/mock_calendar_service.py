@@ -35,7 +35,7 @@ class MockCalendarService:
     """In-memory calendar with a Teams-like shape.
 
     Storage format:
-        { "alice": [{"start": "...", "end": "..."}], ... }
+        { "abhishek": [{"start": "...", "end": "..."}], ... }
 
     Thread-safe enough for local dev (single process) using a lock.
     """
@@ -43,9 +43,9 @@ class MockCalendarService:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._busy: Dict[str, List[Dict[str, str]]] = {
-            "alice": [],
-            "bob": [],
-            "carol": [],
+            "abhishek": [],
+            "ganesh": [],
+            "chinmay": [],
         }
         self._meetings: Dict[str, Meeting] = {}
 
@@ -57,9 +57,9 @@ class MockCalendarService:
         today_14 = now.replace(hour=14, minute=0)
         today_15 = now.replace(hour=15, minute=0)
 
-        self._busy["alice"].append({"start": _to_iso(today_10), "end": _to_iso(today_11)})
-        self._busy["bob"].append({"start": _to_iso(today_14), "end": _to_iso(today_15)})
-        self._busy["carol"].append({"start": _to_iso(today_10), "end": _to_iso(today_11)})
+        self._busy["abhishek"].append({"start": _to_iso(today_10), "end": _to_iso(today_11)})
+        self._busy["ganesh"].append({"start": _to_iso(today_14), "end": _to_iso(today_15)})
+        self._busy["chinmay"].append({"start": _to_iso(today_10), "end": _to_iso(today_11)})
 
     def get_schedule(self, users: List[str], start: str, end: str) -> Dict[str, List[Dict[str, str]]]:
         """Return busy intervals for users clipped to [start, end]."""
